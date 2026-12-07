@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ivan Matukhnov (@mat1v_art) — Links</title>
-  <meta name="description" content="Ivan Matukhnov — Digital Artist. Portfolio, ArtStation, Instagram, YouTube, Threads, Telegram & LinkedIn." />
+  <meta name="description" content="Ivan Matukhnov — Environment 3D Artist for Games &amp; Film · Tech Artist at Gaijin Entertainment." />
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Ivan Matukhnov — Links" />
-  <meta property="og:description" content="Portfolio & social links — ArtStation, Instagram, YouTube, Threads, Telegram & LinkedIn." />
+  <meta property="og:description" content="Environment 3D Artist for Games &amp; Film · Tech Artist at Gaijin Entertainment. Portfolio &amp; social links." />
   <meta name="theme-color" content="#0b0b0e" />
 
   <!-- Inline SVG Favicon -->
@@ -91,8 +91,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 28px 18px 44px;
+      justify-content: flex-start;
+      padding: 28px 18px 56px;
     }
 
     /* Ambient Studio Lighting */
@@ -259,10 +259,13 @@
     }
 
     .profile-bio {
-      font-size: 14.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 14px;
       color: var(--text-muted);
-      max-width: 380px;
-      line-height: 1.55;
+      max-width: 460px;
+      line-height: 1.5;
     }
 
     /* ==========================================================================
@@ -470,6 +473,303 @@
     .stagger-6 { animation-delay: 0.35s; }
 
     /* ==========================================================================
+       RESUME SECTION
+       ========================================================================== */
+    .resume {
+      margin-top: 14px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.40s both;
+    }
+
+    .resume-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+
+    .section-eyebrow {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+    }
+
+    .resume-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    a.meta-chip:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .meta-chip svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat-card {
+      padding: 14px 12px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .stat-value {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .panel {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .panel-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      margin-bottom: 12px;
+    }
+
+    .about-text {
+      font-size: 13.75px;
+      color: var(--text-muted);
+      line-height: 1.62;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-left: 18px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 7px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .role {
+      position: relative;
+    }
+
+    .role::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 6px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--text-subtle);
+    }
+
+    .role--current::before {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 65%, transparent);
+    }
+
+    .role-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .role-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .role-date {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-subtle);
+      white-space: nowrap;
+    }
+
+    .role-company {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .role-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-top: 6px;
+    }
+
+    /* Expandable Earlier Experience */
+    .earlier-details {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .earlier-summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.2s ease;
+    }
+
+    .earlier-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .earlier-summary:hover {
+      color: var(--text);
+    }
+
+    .earlier-summary svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.22s ease;
+    }
+
+    .earlier-details[open] .earlier-summary svg {
+      transform: rotate(180deg);
+    }
+
+    .earlier-details .timeline {
+      margin-top: 16px;
+    }
+
+    /* Skill Chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 10px;
+      background: var(--icon-bg);
+      border: 1px solid var(--border);
+    }
+
+    /* Education & Languages */
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .edu-school {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .edu-degree {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .lang-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ==========================================================================
        FOOTER & TOAST
        ========================================================================== */
     .footer {
@@ -518,6 +818,23 @@
     }
 
     @media (max-width: 440px) {
+      .stats-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .stat-card {
+        padding: 12px 8px;
+      }
+
+      .stat-value {
+        font-size: 16px;
+      }
+
+      .panel {
+        padding: 16px;
+      }
+
       .links-grid {
         grid-template-columns: 1fr;
       }
@@ -599,7 +916,11 @@
 
       <h1 class="profile-name">Ivan Matukhnov</h1>
       <p class="profile-handle">@mat1v_art</p>
-      <p class="profile-bio">Digital Artist — portfolio, visual experiments, breakdowns, and social links.</p>
+      <div class="profile-bio">
+        <span>🎮 Environment 3D Artist for Games &amp; Film</span>
+        <span>🐌 Tech Artist at Gaijin Entertainment</span>
+        <span>🪄 Ex Lead 3D &amp; Lighting Artist — ArtAnimation, Bazelevs</span>
+      </div>
     </header>
 
     <!-- ======================================================================
@@ -765,6 +1086,228 @@
         </svg>
       </a>
 
+    </section>
+
+    <!-- ======================================================================
+         COMPACT RESUME SECTION (English)
+         ====================================================================== -->
+    <section class="resume" aria-label="Resume">
+      <div class="resume-head">
+        <span class="section-eyebrow">Resume</span>
+        <div class="resume-meta">
+          <span class="meta-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Budapest, Hungary
+          </span>
+          <a class="meta-chip" href="mailto:ivan.matuhnov@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            ivan.matuhnov@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <!-- Key Highlights -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value">9+ yrs</div>
+          <div class="stat-label">3D &amp; Tech Art</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">AAA &amp; Film</div>
+          <div class="stat-label">Games &amp; CG</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">15+</div>
+          <div class="stat-label">VR, AR &amp; Film</div>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="panel">
+        <h2 class="panel-title">About</h2>
+        <p class="about-text">
+          Environment 3D &amp; Technical Artist with 9+ years of experience across AAA PC/console games, film/CG, and VR/AR. Skilled across the full production pipeline — hard-surface &amp; organic modeling, high-poly/low-poly, retopology, UVs, texturing, shaders, lighting, and engine integration in Unreal Engine and Unity.
+        </p>
+      </div>
+
+      <!-- Experience Timeline -->
+      <div class="panel">
+        <h2 class="panel-title">Experience</h2>
+        <div class="timeline">
+
+          <article class="role role--current">
+            <div class="role-top">
+              <h3 class="role-title">Outsource Manager / Technical Artist</h3>
+              <span class="role-date">Apr 2025 – Present</span>
+            </div>
+            <div class="role-company">Gaijin Entertainment · Budapest, Hungary</div>
+            <p class="role-desc">
+              Authoring technical briefs and asset standards for 3D artists, reviewing models, textures, and UVs with optimization guidance, and supporting production teams to keep assets engine-ready.
+            </p>
+          </article>
+
+          <article class="role">
+            <div class="role-top">
+              <h3 class="role-title">Lead Texture &amp; Lighting Artist</h3>
+              <span class="role-date">Jul 2024 – Mar 2025</span>
+            </div>
+            <div class="role-company">ArtAnimation</div>
+            <p class="role-desc">
+              Built a texturing and shading pipeline that cut production timelines from 12 to 6 months without quality loss; introduced UDIM, smart materials, and procedural shaders across departments.
+            </p>
+          </article>
+
+          <article class="role">
+            <div class="role-top">
+              <h3 class="role-title">Lead 3D Artist — Architecture &amp; Environment</h3>
+              <span class="role-date">May 2023 – Jun 2024</span>
+            </div>
+            <div class="role-company">Bazelevs Group</div>
+            <p class="role-desc">
+              Designed a film asset pipeline accelerating production by ~70%; trained a team of 8 artists (15+ training videos) and optimized photogrammetry capture (2&times; faster, +50% image quality).
+            </p>
+          </article>
+
+          <article class="role">
+            <div class="role-top">
+              <h3 class="role-title">3D Environment Artist</h3>
+              <span class="role-date">Mar 2022 – May 2023</span>
+            </div>
+            <div class="role-company">NewWoods</div>
+            <p class="role-desc">
+              Created 30+ modular assets, vehicles, buildings, texture atlases, and full environments for AAA titles <em>War Thunder</em> and <em>Enlisted</em>.
+            </p>
+          </article>
+
+        </div>
+
+        <details class="earlier-details">
+          <summary class="earlier-summary">
+            <span>Earlier experience (2017–2022)</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </summary>
+
+          <div class="timeline">
+            <article class="role">
+              <div class="role-top">
+                <h3 class="role-title">Lead 3D Artist</h3>
+                <span class="role-date">Nov 2021 – Nov 2022</span>
+              </div>
+              <div class="role-company">Wecand Games</div>
+              <p class="role-desc">
+                Art direction for an unannounced PC turn-based strategy and 2 mobile titles; built a Unity pipeline delivering a playable demo in 1 month and 100+ game-ready assets.
+              </p>
+            </article>
+
+            <article class="role">
+              <div class="role-top">
+                <h3 class="role-title">3D Generalist</h3>
+                <span class="role-date">Sep 2019 – Feb 2022</span>
+              </div>
+              <div class="role-company">Black VR</div>
+              <p class="role-desc">
+                Shipped 15+ VR &amp; AR projects in Unity (HDRP, URP, Standard RP), including a lunar-surface flythrough with VFX for the <em>Cosmodreams</em> virtual museum.
+              </p>
+            </article>
+
+            <article class="role">
+              <div class="role-top">
+                <h3 class="role-title">Level Environment Artist</h3>
+                <span class="role-date">May 2019 – Aug 2020</span>
+              </div>
+              <div class="role-company">Russian Box Federation</div>
+              <p class="role-desc">
+                Props, VR boxing gym environment, Unity asset import, lighting, and shading setup.
+              </p>
+            </article>
+
+            <article class="role">
+              <div class="role-top">
+                <h3 class="role-title">Weapon &amp; Character 3D Artist</h3>
+                <span class="role-date">Nov 2017 – May 2019</span>
+              </div>
+              <div class="role-company">Epic Freak Battle Show Game</div>
+              <p class="role-desc">
+                Modeled, rigged, and animated 20+ stylized characters and created 15+ weapons and environments.
+              </p>
+            </article>
+
+            <article class="role">
+              <div class="role-top">
+                <h3 class="role-title">Level Artist &amp; Level Designer</h3>
+                <span class="role-date">Sep 2018 – Nov 2018</span>
+              </div>
+              <div class="role-company">Zombie Top — Online Shooter</div>
+              <p class="role-desc">
+                Mobile shooter levels, props, environments, and Unity lighting &amp; shading setup.
+              </p>
+            </article>
+
+            <article class="role">
+              <div class="role-top">
+                <h3 class="role-title">3D Artist</h3>
+                <span class="role-date">Apr 2018 – Sep 2018</span>
+              </div>
+              <div class="role-company">Tika Game</div>
+              <p class="role-desc">
+                Vehicle modeling and texturing.
+              </p>
+            </article>
+          </div>
+        </details>
+      </div>
+
+      <!-- Tools & Skills -->
+      <div class="panel">
+        <h2 class="panel-title">Tools &amp; Pipeline</h2>
+        <div class="chips">
+          <span class="chip">Blender</span>
+          <span class="chip">Maya</span>
+          <span class="chip">ZBrush</span>
+          <span class="chip">Substance Painter</span>
+          <span class="chip">Substance Designer</span>
+          <span class="chip">Photoshop</span>
+          <span class="chip">Unreal Engine</span>
+          <span class="chip">Unity (HDRP / URP)</span>
+          <span class="chip">V-Ray</span>
+          <span class="chip">UDIM &amp; Shaders</span>
+          <span class="chip">Photogrammetry</span>
+          <span class="chip">Pipeline &amp; QA</span>
+        </div>
+      </div>
+
+      <!-- Education & Languages -->
+      <div class="panel">
+        <h2 class="panel-title">Education &amp; Languages</h2>
+        <div class="edu-list">
+          <div class="edu-item">
+            <div>
+              <div class="edu-school">XYZ School</div>
+              <div class="edu-degree">Hard-Surface Modeling for Games</div>
+            </div>
+            <span class="role-date">2018</span>
+          </div>
+          <div class="edu-item">
+            <div>
+              <div class="edu-school">Don State Technical University (DSTU)</div>
+              <div class="edu-degree">Specialist Degree in Information Technology</div>
+            </div>
+            <span class="role-date">2009 – 2014</span>
+          </div>
+        </div>
+        <div class="lang-row">
+          <span class="meta-chip">Russian · Native</span>
+          <span class="meta-chip">English · Working</span>
+        </div>
+      </div>
     </section>
 
     <footer class="footer">
